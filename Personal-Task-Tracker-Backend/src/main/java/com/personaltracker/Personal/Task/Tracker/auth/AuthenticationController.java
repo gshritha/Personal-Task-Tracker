@@ -34,4 +34,11 @@ public class AuthenticationController {
         authenticationService.resetPassword(request);
         return ResponseEntity.ok("Password updated successfully");
     }
+
+    @PostMapping("/refresh-token")
+    public ResponseEntity<AuthenticationResponse> refreshToken(
+            @RequestBody RefreshTokenRequest request
+    ) {
+        return ResponseEntity.ok(authenticationService.refreshToken(request));
+    }
 }

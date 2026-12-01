@@ -33,6 +33,7 @@ public class Task {
     private Category category;
 
     private LocalDate dueDate;
+    private Integer progress;
 
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;

@@ -10,7 +10,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Collection;
 import java.util.List;
-
+import com.fasterxml.jackson.annotation.JsonIgnore;
 @Data
 @Builder
 @NoArgsConstructor
@@ -25,8 +25,8 @@ public class User implements UserDetails {
     private String firstname;
     private String lastname;
     private String email;
+    @JsonIgnore
     private String password;
-
     @Enumerated(EnumType.STRING)
     private Role role;
 
@@ -37,6 +37,7 @@ public class User implements UserDetails {
 
     @Override
     public String getPassword() {
+
         return password;
     }
 
