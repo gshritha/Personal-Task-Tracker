@@ -3,6 +3,8 @@ import Home from './pages/Home'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import TaskList from './pages/TaskList'
+import AddTask from './pages/AddTask'
+import TaskDetail from './pages/TaskDetail'
 import ForgotPassword from './pages/ForgotPassword'
 import './App.css'
 
@@ -13,6 +15,7 @@ function NavBar() {
   const handleLogout = () => {
     localStorage.removeItem('token')
     navigate('/login')
+    localStorage.removeItem('refreshToken')
   }
 
   return (
@@ -44,6 +47,8 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/tasks" element={<TaskList />} />
+          <Route path="/tasks/new" element={<AddTask />} />
+          <Route path="/tasks/:id" element={<TaskDetail />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
         </Routes>
       </div>
